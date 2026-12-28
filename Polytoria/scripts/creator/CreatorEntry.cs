@@ -41,17 +41,6 @@ public partial class CreatorEntry : Node
 
 		GetViewport().GuiEmbedSubwindows = true;
 
-		// Login creator with token
-		if (launchToken != null)
-		{
-			await PolyCreatorAPI.LoginWithToken(launchToken);
-		}
-	}
-
-	public override void _Ready()
-	{
-		Dictionary<string, string> cmdargs = Globals.ReadCmdArgs();
-
 		// Open project
 		cmdargs.TryGetValue("proj", out string? creatorFilePath);
 		if (creatorFilePath != null)
@@ -66,6 +55,12 @@ public partial class CreatorEntry : Node
 		if (legacyImportIn != null && legacyImportOut != null)
 		{
 			_ = ProjectManager.ImportLegacyWorld(legacyImportIn, legacyImportOut, new() { MainWorld = "main.poly", ProjectName = new DirectoryInfo(legacyImportOut).Name });
+		}
+
+		// Login creator with token
+		if (launchToken != null)
+		{
+			await PolyCreatorAPI.LoginWithToken(launchToken);
 		}
 	}
 }
